@@ -1,0 +1,458 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+<html>
+
+<head>
+    <title>Concordance Classification</title>
+    <script type="text/javascript" src="bigmatrix.js"></script>
+    <script type="text/javascript" src="changebasis.js"></script>
+    <script type="text/javascript" src="newbasis.js"></script>
+    <script type="text/javascript" src="highlightBasis.js"></script>
+    <style type="text/css">
+        table {
+            border-collapse: collapse;
+        }
+
+        td,
+        th {
+            padding: .5ex 1ex;
+            margin: 0;
+        }
+
+        table.classification {
+            border: 1px solid black;
+        }
+
+        th.classification {
+            border-right: 1px solid black;
+        }
+
+        tr.classification {
+            border-top: 1px solid black;
+        }
+
+        tr.break {
+            height: 1ex;
+        }
+
+        td.knot {
+            width: 2.5em;
+            text-align: right;
+            background-color: #E0E0E0;
+        }
+
+        td.coeff {
+            width: 2em;
+            background-color: Tomato;
+        }
+
+        h3 {
+            padding-top: 1.5em;
+        }
+
+        fieldset {
+            width: 80%;
+            background-color: #E0E0E0;
+        }
+
+        legend {
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Concordance Order Calculator </h2>
+
+    <p> This website will calculate both the algebraic and geometric
+        concordance orders of any linear combination of prime knots with 9
+        or fewer crossings.</p>
+
+    <p>Input the coefficients of the knots you want in your linear
+        combination. </p>
+
+    <table>
+        <tbody>
+
+            <tr>
+                <td class="knot"><label for="FIELD-1">3<sub>1</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-1" value="0"></td>
+            </tr>
+            <tr class="break">
+                <td></td>
+            </tr>
+            <tr>
+                <td class="knot"><label for="FIELD-2">4<sub>1</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-2" value="0"></td>
+            </tr>
+            <tr class="break">
+                <td></td>
+            </tr>
+            <tr>
+                <td class="knot"><label for="FIELD-3">5<sub>1</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-3" value="0"></td>
+                <td class="knot"><label for="FIELD-4">5<sub>2</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-4" value="0"></td>
+            </tr>
+            <tr class="break">
+                <td></td>
+            </tr>
+            <tr>
+                <td class="knot"><label for="FIELD-5">6<sub>1</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-5" value="0"></td>
+                <td class="knot"><label for="FIELD-6">6<sub>2</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-6" value="0"></td>
+                <td class="knot"><label for="FIELD-7">6<sub>3</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-7" value="0"></td>
+            </tr>
+            <tr class="break">
+                <td></td>
+            </tr>
+            <tr>
+                <td class="knot"><label for="FIELD-8">7<sub>1</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-8" value="0"></td>
+                <td class="knot"><label for="FIELD-9">7<sub>2</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-9" value="0"></td>
+                <td class="knot"><label for="FIELD-10">7<sub>3</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-10" value="0"></td>
+                <td class="knot"><label for="FIELD-11">7<sub>4</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-11" value="0"></td>
+                <td class="knot"><label for="FIELD-12">7<sub>5</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-12" value="0"></td>
+                <td class="knot"><label for="FIELD-13">7<sub>6</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-13" value="0"></td>
+                <td class="knot"><label for="FIELD-14">7<sub>7</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-14" value="0"></td>
+            </tr>
+            <tr class="break">
+                <td></td>
+            </tr>
+            <tr>
+                <td class="knot"><label for="FIELD-15">8<sub>1</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-15" value="0"></td>
+                <td class="knot"><label for="FIELD-16">8<sub>2</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-16" value="0"></td>
+                <td class="knot"><label for="FIELD-17">8<sub>3</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-17" value="0"></td>
+                <td class="knot"><label for="FIELD-18">8<sub>4</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-18" value="0"></td>
+                <td class="knot"><label for="FIELD-19">8<sub>5</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-19" value="0"></td>
+                <td class="knot"><label for="FIELD-20">8<sub>6</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-20" value="0"></td>
+                <td class="knot"><label for="FIELD-21">8<sub>7</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-21" value="0"></td>
+                <td class="knot"><label for="FIELD-22">8<sub>8</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-22" value="0"></td>
+                <td class="knot"><label for="FIELD-23">8<sub>9</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-23" value="0"></td>
+                <td class="knot"><label for="FIELD-24">8<sub>10</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-24" value="0"></td>
+            </tr>
+            <tr>
+                <td class="knot"><label for="FIELD-25">8<sub>11</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-25" value="0"></td>
+                <td class="knot"><label for="FIELD-26">8<sub>12</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-26" value="0"></td>
+                <td class="knot"><label for="FIELD-27">8<sub>13</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-27" value="0"></td>
+                <td class="knot"><label for="FIELD-28">8<sub>14</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-28" value="0"></td>
+                <td class="knot"><label for="FIELD-29">8<sub>15</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-29" value="0"></td>
+                <td class="knot"><label for="FIELD-30">8<sub>16</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-30" value="0"></td>
+                <td class="knot"><label for="FIELD-31">8<sub>17</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-31" value="0"></td>
+                <td class="knot"><label for="FIELD-33">8<sub>18</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-33" value="0"></td>
+                <td class="knot"><label for="FIELD-34">8<sub>19</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-34" value="0"></td>
+                <td class="knot"><label for="FIELD-35">8<sub>20</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-35" value="0"></td>
+            </tr>
+            <tr>
+                <td class="knot"><label for="FIELD-36">8<sub>21</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-36" value="0"></td>
+            </tr>
+            <tr class="break">
+                <td></td>
+            </tr>
+            <tr>
+                <td class="knot"><label for="FIELD-37">9<sub>1</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-37" value="0"></td>
+                <td class="knot"><label for="FIELD-38">9<sub>2</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-38" value="0"></td>
+                <td class="knot"><label for="FIELD-39">9<sub>3</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-39" value="0"></td>
+                <td class="knot"><label for="FIELD-40">9<sub>4</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-40" value="0"></td>
+                <td class="knot"><label for="FIELD-41">9<sub>5</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-41" value="0"></td>
+                <td class="knot"><label for="FIELD-42">9<sub>6</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-42" value="0"></td>
+                <td class="knot"><label for="FIELD-43">9<sub>7</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-43" value="0"></td>
+                <td class="knot"><label for="FIELD-44">9<sub>8</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-44" value="0"></td>
+                <td class="knot"><label for="FIELD-45">9<sub>9</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-45" value="0"></td>
+                <td class="knot"><label for="FIELD-46">9<sub>10</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-46" value="0"></td>
+            </tr>
+            <tr>
+                <td class="knot"><label for="FIELD-47">9<sub>11</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-47" value="0"></td>
+                <td class="knot"><label for="FIELD-48">9<sub>12</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-48" value="0"></td>
+                <td class="knot"><label for="FIELD-49">9<sub>13</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-49" value="0"></td>
+                <td class="knot"><label for="FIELD-50">9<sub>14</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-50" value="0"></td>
+                <td class="knot"><label for="FIELD-51">9<sub>15</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-51" value="0"></td>
+                <td class="knot"><label for="FIELD-52">9<sub>16</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-52" value="0"></td>
+                <td class="knot"><label for="FIELD-53">9<sub>17</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-53" value="0"></td>
+                <td class="knot"><label for="FIELD-54">9<sub>18</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-54" value="0"></td>
+                <td class="knot"><label for="FIELD-55">9<sub>19</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-55" value="0"></td>
+                <td class="knot"><label for="FIELD-56">9<sub>20</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-56" value="0"></td>
+            </tr>
+            <tr>
+                <td class="knot"><label for="FIELD-57">9<sub>21</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-57" value="0"></td>
+                <td class="knot"><label for="FIELD-58">9<sub>22</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-58" value="0"></td>
+                <td class="knot"><label for="FIELD-59">9<sub>23</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-59" value="0"></td>
+                <td class="knot"><label for="FIELD-60">9<sub>24</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-60" value="0"></td>
+                <td class="knot"><label for="FIELD-61">9<sub>25</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-61" value="0"></td>
+                <td class="knot"><label for="FIELD-62">9<sub>26</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-62" value="0"></td>
+                <td class="knot"><label for="FIELD-63">9<sub>27</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-63" value="0"></td>
+                <td class="knot"><label for="FIELD-64">9<sub>28</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-64" value="0"></td>
+                <td class="knot"><label for="FIELD-65">9<sub>29</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-65" value="0"></td>
+                <td class="knot"><label for="FIELD-66">9<sub>30</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-66" value="0"></td>
+            </tr>
+            <tr>
+                <td class="knot"><label for="FIELD-67">9<sub>31</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-67" value="0"></td>
+                <td class="knot"><label for="FIELD-68">9<sub>32</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-68" value="0"></td>
+                <td class="knot"><label for="FIELD-70">9<sub>33</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-70" value="0"></td>
+                <td class="knot"><label for="FIELD-72">9<sub>34</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-72" value="0"></td>
+                <td class="knot"><label for="FIELD-73">9<sub>35</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-73" value="0"></td>
+                <td class="knot"><label for="FIELD-74">9<sub>36</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-74" value="0"></td>
+                <td class="knot"><label for="FIELD-75">9<sub>37</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-75" value="0"></td>
+                <td class="knot"><label for="FIELD-76">9<sub>38</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-76" value="0"></td>
+                <td class="knot"><label for="FIELD-77">9<sub>39</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-77" value="0"></td>
+                <td class="knot"><label for="FIELD-78">9<sub>40</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-78" value="0"></td>
+            </tr>
+            <tr>
+                <td class="knot"><label for="FIELD-79">9<sub>41</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-79" value="0"></td>
+                <td class="knot"><label for="FIELD-80">9<sub>42</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-80" value="0"></td>
+                <td class="knot"><label for="FIELD-81">9<sub>43</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-81" value="0"></td>
+                <td class="knot"><label for="FIELD-82">9<sub>44</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-82" value="0"></td>
+                <td class="knot"><label for="FIELD-83">9<sub>45</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-83" value="0"></td>
+                <td class="knot"><label for="FIELD-84">9<sub>46</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-84" value="0"></td>
+                <td class="knot"><label for="FIELD-85">9<sub>47</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-85" value="0"></td>
+                <td class="knot"><label for="FIELD-86">9<sub>48</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-86" value="0"></td>
+                <td class="knot"><label for="FIELD-87">9<sub>49</sub></label></td>
+                <td class="coeff"><input size="3" id="FIELD-87" value="0"></td>
+            </tr>
+            <tr class="break">
+                <td></td>
+            </tr>
+            <tr>
+                <td class="knot"><label for="FIELD-32">8<sub>17</sub><sup>r</sup></label></td>
+                <td class="coeff"><input size="3" id="FIELD-32" value="0"></td>
+                <td class="knot"><label for="FIELD-69">9<sub>32</sub><sup>r</sup></label></td>
+                <td class="coeff"><input size="3" id="FIELD-69" value="0"></td>
+                <td class="knot"><label for="FIELD-71">9<sub>33</sub><sup>r</sup></label></td>
+                <td class="coeff"><input size="3" id="FIELD-71" value="0"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p><input size="3" type="button" id="b_compute" value="Compute!">
+        <input size="3" type="button" id="reset" value="Reset coefficients">
+    </p>
+
+    <fieldset>
+        <legend>Result</legend>
+        <div id="output"></div>
+        <div id="debug" style="color: #D00;"></div>
+        <div id="algorder"></div>
+        <div id="geomorder"></div>
+    </fieldset>
+
+    <h3>Details of calculation</h3>
+
+    <p> Consider the free group generated by the 9-crossing prime
+        knots. This has 87 generators and we use the knots listed in the
+        table below as a basis. These knots have been grouped by their
+        algebraic (<b>A</b>) and geometric (<b>G</b>) concordance orders, and
+        each row of the table corresponds to generators which map to a
+        complementary summand of the concordance group. For example, the
+        knots in the first row correspond to a summand
+        <b>Z</b><sup>46</sup> (in both the algebraic and geometric
+        concordance groups), whilst the knots in the second row correspond
+        to a summand (<b>Z</b>/4<b>Z</b>)<sup>2</sup> in the algebraic
+        concordance group.
+    </p>
+
+    <p>
+        <font color=blue> There only possible relations that are not known among the listed generators could be among
+            the five knots
+            (9<sub>2</sub> - 7<sub>4</sub>), (8<sub>21</sub> - 8<sub>18</sub> - 3<sub>1</sub>),
+            (9<sub>23</sub> - 9<sub>2</sub> - 3<sub>1</sub>),( 9<sub>40</sub> - 8<sub>18</sub>
+            - 4<sub>1</sub> - 3<sub>1</sub>), and (9<sub>32</sub> - 9<sup>r</sup><sub>32</sub>). It is known
+            that the subgroup they generate contains and infinite cyclic subgroup and is of rank at most five.
+        </font>
+
+    <fieldset>
+        <legend>Your knot</legend>
+        Your knot written in terms of this new basis is:
+        <div id="newbas"></div>
+        <p>These terms are highlighted in the table below, and the
+            meaning of the different colours of highlighting is explained
+            beneath the table.</p>
+        To find the (algebraic or geometric) concordance order of your
+        knot, take the maximum of the orders of the individual highlighted
+        knots.
+    </fieldset>
+
+    <p> </p>
+
+    <table class="classification">
+        <tbody>
+
+            <tr>
+                <th rowspan="2" class="classification">A = &#8734;, G = &#8734;</th>
+                <td><a id="K-0">3<sub>1</sub></a>,
+                    <a id="K-2">5<sub>1</sub></a>, <a id="K-3">5<sub>2</sub></a>, <a id="K-5">6<sub>2</sub></a>,
+                    <a id="K-7">7<sub>1</sub></a>, <a id="K-8">7<sub>2</sub></a>, <a id="K-9">7<sub>3</sub></a>,
+                    <a id="K-10">7<sub>4</sub></a>, <a id="K-11">7<sub>5</sub></a>, <a id="K-12">7<sub>6</sub></a>,
+                    <a id="K-15">8<sub>2</sub></a>, <a id="K-17">8<sub>4</sub></a>, <a id="K-18">8<sub>5</sub></a>,
+                    <a id="K-19">8<sub>6</sub></a>, <a id="K-20">8<sub>7</sub></a>, <a id="K-27">8<sub>14</sub></a>,
+                    <a id="K-29">8<sub>16</sub></a>, <a id="K-33">8<sub>19</sub></a>, <a id="K-36">9<sub>1</sub></a>,
+                    <a id="K-38">9<sub>3</sub></a>,
+
+                    <a id="K-39">9<sub>4</sub></a>, <a id="K-40">9<sub>5</sub></a>,
+
+                    <a id="K-41">9<sub>6</sub></a>, <a id="K-42">9<sub>7</sub></a>, <a id="K-44">9<sub>9</sub></a>,
+                    <a id="K-45">9<sub>10</sub></a>,
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a id="K-46">9<sub>11</sub></a>, <a id="K-48">9<sub>13</sub></a>, <a id="K-50">9<sub>15</sub></a>,
+                    <a id="K-52">9<sub>17</sub></a>, <a id="K-53">9<sub>18</sub></a>, <a id="K-55">9<sub>20</sub></a>,
+                    <a id="K-56">9<sub>21</sub></a>, <a id="K-57">9<sub>22</sub></a>, <a id="K-60">9<sub>25</sub></a>,
+                    <a id="K-61">9<sub>26</sub></a>, <a id="K-66">9<sub>31</sub></a>, <a id="K-67">9<sub>32</sub></a>,
+                    <a id="K-72">9<sub>35</sub></a>, <a id="K-73">9<sub>36</sub></a>, <a id="K-75">9<sub>38</sub></a>,
+                    <a id="K-80">9<sub>43</sub></a>, <a id="K-82">9<sub>45</sub></a>, <a id="K-84">9<sub>47</sub></a>,
+                    <a id="K-85">9<sub>48</sub></a>, <a id="K-86">9<sub>49</sub></a>
+                </td>
+            </tr>
+
+            <tr class="classification">
+                <th class="classification">A = 4, G = &#8734;</th>
+                <td><a id="K-13">7<sub>7</sub></a>, <a id="K-71">9<sub>34</sub></a></td>
+            </tr>
+
+            <tr class="classification">
+                <th class="classification">A = 2, G = &#8734;</th>
+                <td><a id="K-14">8<sub>1</sub></a>, <a id="K-26">8<sub>13</sub></a>,
+                    <a id="K-28">(8<sub>15</sub> - 7<sub>2</sub> - 3<sub>1</sub>)</a>,
+                    <a id="K-37">(9<sub>2</sub> - 7<sub>4</sub>)</a>,
+                    <a id="K-47">(9<sub>12</sub> - 5<sub>2</sub>)</a>, <a id="K-49">9<sub>14</sub></a>,
+                    <a id="K-51">(9<sub>16</sub> - 7<sub>3</sub> - 3<sub>1</sub>)</a>, <a id="K-54">9<sub>19</sub></a>,
+                    <a id="K-63">(9<sub>28</sub> - 3<sub>1</sub>)</a>, <a id="K-65">9<sub>30</sub></a>,
+                    <a id="K-69">9<sub>33</sub></a>, <a id="K-79">(9<sub>42</sub> + 8<sub>5</sub> - 3<sub>1</sub>)</a>,
+                    <a id="K-81">(9<sub>44</sub> - 4<sub>1</sub>)</a>
+                </td>
+            </tr>
+
+            <tr class="classification">
+                <th class="classification">A = 1, G = &#8734;</th>
+                <td><a id="K-35">(8<sub>21</sub> - 8<sub>18</sub> - 3<sub>1</sub>)</a>,
+                    <a id="K-43">(9<sub>8</sub> - 8<sub>14</sub>)</a>,
+                    <a id="K-58">(9<sub>23</sub> - 9<sub>2</sub> - 3<sub>1</sub>)</a>,
+                    <a id="K-64">(9<sub>29</sub> - 9<sub>28</sub> +2(3<sub>1</sub>))</a>,
+                    <a id="K-68">(9<sub>32</sub><sup>r</sup> - 9<sub>32</sub>)</a>,
+                    <a id="K-70">(9<sub>33</sub><sup>r</sup> - 9<sub>33</sub>)</a>,
+                    <a id="K-76">(9<sub>39</sub> + 7<sub>2</sub> - 4<sub>1</sub>)</a>,
+                    <a id="K-77">(9<sub>40</sub> - 8<sub>18</sub> - 4<sub>1</sub> - 3<sub>1</sub>)</a>
+                </td>
+            </tr>
+
+            <tr class="classification">
+                <th class="classification">A = 2, G = 2</th>
+                <td><a id="K-1">4<sub>1</sub></a>, <a id="K-6">6<sub>3</sub></a>,
+                    <a id="K-16">8<sub>3</sub></a>, <a id="K-25">8<sub>12</sub></a>, <a id="K-30">8<sub>17</sub></a>,
+                    <a id="K-32">8<sub>18</sub></a>
+                </td>
+            </tr>
+
+            <tr class="classification">
+                <th class="classification">A = 1, G = 2</th>
+                <td><a id="K-31">(8<sub>17</sub><sup>r</sup> - 8<sub>17</sub>)</a></td>
+            </tr>
+
+            <tr class="classification">
+                <th class="classification">A = 1, G = 1</th>
+                <td>
+                    <a id="K-4">6<sub>1</sub></a>, <a id="K-21">8<sub>8</sub></a>,
+                    <a id="K-22">8<sub>9</sub></a>, <a id="K-23">(8<sub>10</sub> + 3<sub>1</sub>)</a>,
+                    <a id="K-24">(8<sub>11</sub> - 3<sub>1</sub>)</a>, <a id="K-34">8<sub>20</sub></a>,
+                    <a id="K-59">(9<sub>24</sub> - 4<sub>1</sub>)</a>, <a id="K-62">9<sub>27</sub></a>,
+                    <a id="K-74">(9<sub>37</sub> - 4<sub>1</sub>)</a>, <a id="K-78">9<sub>41</sub></a>,
+                    <a id="K-83">9<sub>46</sub></a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p> <a style="font-weight: bold;">Key:</a>
+        <a style="background-color: #FDFF47;">Yellow</a> means read the order as given in the table.
+        <a style="background-color:  #33FF00;">Green</a> means divide the order by 4. <a
+            style="background-color: #99FFFF;">Blue</a> means divide the order by 2.<br>
+        For example, if 7<sub>7</sub> is highlighted in green then
+        it is of algebraic order 1; if it is highlighted in blue then it
+        is of algebraic order 2; if it is highlighted in yellow then it is
+        of algebraic order 4.
+    </p>
+
+    <p> <input size="3" type="button" id="resetHighlights" value="Remove all highlights">
+    </p>
+
+</body>
+
+</html>
